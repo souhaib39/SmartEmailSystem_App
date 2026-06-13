@@ -1,26 +1,44 @@
 {
   "project_info": {
-    "project_number": "102275364921",
-    "project_id": "smartmail-fb73c",
-    "storage_bucket": "smartmail-fb73c.firebasestorage.app"
+    "project_number": "386118320490",
+    "project_id": "smart-email-learning-b73cb",
+    "storage_bucket": "smart-email-learning-b73cb.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:102275364921:android:148e76706785ab3c2475e8",
+        "mobilesdk_app_id": "1:386118320490:android:758ed6f60152d740ada513",
         "android_client_info": {
-          "package_name": "com.example.smartmail"
+          "package_name": "com.souhaib.smartmail"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "386118320490-iap0u2j1iamb3dtt1lr191pqaiigp271.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.souhaib.smartmail",
+            "certificate_hash": "9753130a9dd28c3a4c0c40688635caef58730e72"
+          }
+        },
+        {
+          "client_id": "386118320490-0ge77ps5vjq8sdgrq6evuee8s2hi2mqi.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
-          "current_key": "AIzaSyDiFXYAYBQziPqUi_hpl3Ce9HGw6ZV4cTM"
+          "current_key": "AIzaSyB_geBezudBov1OmimckcgrezN-hFlKPDs"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "386118320490-0ge77ps5vjq8sdgrq6evuee8s2hi2mqi.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }

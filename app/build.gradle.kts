@@ -4,15 +4,16 @@ plugins {
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.hilt.android)
     alias(libs.plugins.ksp)
-    alias(libs.plugins.google.services)
+    alias(libs.plugins.google.services) // مفعل وصحيح لـ Firebase
 }
 
 android {
-    namespace = "com.example.smartmail"
+    // ✅ تم التعديل ليتطابق مع هويتك ومع ملف google-services.json
+    namespace = "com.souhaib.smartmail" 
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.example.smartmail"
+        applicationId = "com.souhaib.smartmail"
         minSdk = 24
         targetSdk = 35
         versionCode = 1
@@ -30,13 +31,16 @@ android {
             )
         }
     }
+    
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+    
     kotlinOptions {
         jvmTarget = "11"
     }
+
     buildFeatures {
         compose = true
     }
@@ -50,10 +54,6 @@ android {
 }
 
 dependencies {
-
-    implementation("androidx.datastore:datastore-preferences:1.1.1")
-
-    implementation("io.coil-kt:coil-compose:2.6.0")
     // 1. Android Core & Compose
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
@@ -78,16 +78,27 @@ dependencies {
     implementation("androidx.room:room-ktx:$roomVersion")
     ksp("androidx.room:room-compiler:$roomVersion")
 
-    // 5. Network (Retrofit & Gson)
+    // 5. Network (Retrofit, Gson & Scalars)
     implementation("com.squareup.retrofit2:retrofit:2.11.0")
     implementation("com.squareup.retrofit2:converter-gson:2.11.0")
+    implementation("com.squareup.retrofit2:converter-scalars:2.11.0") 
 
-    // 6. Background Work (WorkManager)
+    // 6. Data Storage & Images
+    implementation("androidx.datastore:datastore-preferences:1.1.1")
+    implementation("io.coil-kt:coil-compose:2.6.0")
+
+    // 7. Background Work (WorkManager)
     implementation("androidx.work:work-runtime-ktx:2.9.0")
+    implementation("androidx.work:work-runtime:2.9.0")
     implementation("androidx.hilt:hilt-work:1.2.0")
     ksp("androidx.hilt:hilt-compiler:1.2.0")
 
-    // 7. Testing
+    // 8. Google Auth & Firebase Identity
+    implementation(platform("com.google.firebase:firebase-bom:32.8.0"))
+    implementation("com.google.firebase:firebase-auth")
+    implementation("com.google.android.gms:play-services-auth:21.0.0")
+
+    // 9. Testing
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
@@ -95,8 +106,4 @@ dependencies {
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
-
-    implementation(platform("com.google.firebase:firebase-bom:32.8.0"))
-    implementation("com.google.firebase:firebase-auth")
-    implementation("com.google.android.gms:play-services-auth:21.0.0")
 }
